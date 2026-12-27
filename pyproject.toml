@@ -1,0 +1,41 @@
+[project]
+name = "medrdv"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+backend = [
+    "fastapi", "uvicorn[standard]", "pydantic[email]", "pydantic-settings",
+    "sqlalchemy", "alembic", "psycopg[binary]", "python-multipart",
+    "python-jose[cryptography]", "passlib[argon2]", "slowapi",
+    "prometheus-fastapi-instrumentator", "httpx",
+]
+ai = [
+    "langgraph", "langchain", "langchain-openai", "langchain-qdrant",
+    "qdrant-client", "mcp",
+]
+inference = [
+    "scikit-learn", "xgboost-cpu", "lightgbm", "imbalanced-learn",
+    "shap", "joblib", "mlflow-skinny",
+]
+ml = [
+    {include-group = "inference"},
+    "pandas>=2.2,<3",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "optuna",
+    "mlflow",
+    "evidently",
+    "jupyterlab",
+    "ipykernel",
+    "psycopg[binary]",
+    "sqlalchemy",
+]
+etl = ["apache-airflow", "apache-airflow-providers-postgres", "great-expectations", "holidays"]
+evaluation = ["ragas"]
+dev = ["pytest", "pytest-cov", "pytest-asyncio", "ruff"]
+
+[tool.uv]
+default-groups = ["backend", "ai", "ml", "dev"]
